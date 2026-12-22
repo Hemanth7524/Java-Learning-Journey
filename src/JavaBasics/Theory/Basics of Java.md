@@ -17,14 +17,14 @@ Rules For Naming Java Identifiers
 Note: Java has 53 reserved words (including 50 keywords and 3 literals), that are not allowed to be used as identifiers.
 
 Examples of Valid Identifiers :
-    myVariable
-    MYVARIABLE
-    x
-    x1
-    _myVariable
-    $myVariable
-    sumOfArray
-    geeks123
+myVariable
+MYVARIABLE
+x
+x1
+_myVariable
+$myVariable
+sumOfArray
+geeks123
 
 Literals in Java :
 
@@ -42,40 +42,40 @@ int x = 101;
 // The octal number should be prefix with 0.
 int x = 0146;
 1.3 Hexadecimal literals (Base 16): In this form, the allowed digits are 0-9, and characters are a-f.
-    We can use both uppercase and lowercase characters, as we know that Java is a case-sensitive programming language, but here Java is not case-sensitive.
+We can use both uppercase and lowercase characters, as we know that Java is a case-sensitive programming language, but here Java is not case-sensitive.
 // The hexa-decimal number should be prefix
 // with 0X or 0x.
 int x = 0X123Face;
 1.4. Binary literals: From 1.7 onward, we can specify literal value even in binary form also, allowed digits are 0 and 1.
-             Literals value should be prefixed with 0b or 0B.
+Literals value should be prefixed with 0b or 0B.
 int x = 0b1111;
 
 2. Floating-Point Literal in Java :
-      For Floating-point data types, Java supports decimal as well as hexadecimal floating-point literals.
-      Octal floating-point literals are not supported.
-2.1 Decimal literals(Base 10): In this form, the allowed digits are 0-9.
-double d = 123.456;
+   For Floating-point data types, Java supports decimal as well as hexadecimal floating-point literals.
+   Octal floating-point literals are not supported.
+   2.1 Decimal literals(Base 10): In this form, the allowed digits are 0-9.
+   double d = 123.456;
 
 3. Char Literals in Java : For char data types, we can specify literals in four ways which are listed below:
 
 3.1 Single quote: We can specify literal to a char data type as a single character within the single quote.
 char ch = 'a';
 3.2 Char literal as Integral literal: we can specify char literal as integral literal, which represents the Unicode
-         value of the character, and that integral literal can be specified either in Decimal, Octal, and Hexadecimal forms.
-         But the allowed range is 0 to 65535.
+value of the character, and that integral literal can be specified either in Decimal, Octal, and Hexadecimal forms.
+But the allowed range is 0 to 65535.
 char ch = 062;  // Octal literal representing character with Unicode code 50 (which is '2')
 3.3 Unicode Representation: We can specify char literals in Unicode representation ‘\uxxxx’.
-          Here xxxx represents 4 hexadecimal numbers.
+Here xxxx represents 4 hexadecimal numbers.
 char ch = '\u0061';// Here /u0061 represent a.
 3.4 Escape Sequence: Every escape character can be specified as char literals.
 char ch = '\n';
 
 4. String Literals in Java : Any sequence of characters within double quotes is treated as String literals.
-String s = "Hello";
+   String s = "Hello";
 
 5. Boolean Literals in Java : Only two values are allowed for Boolean literals, i.e., true and false.
-boolean b = true;
-boolean c = false;
+   boolean b = true;
+   boolean c = false;
 
 Keywords in Java :
 
@@ -87,12 +87,12 @@ Contextual keywords have special meanings only in specific syntactic contexts.
 
 Types of Keywords :
 1. Reserved Keywords
-    Reserved keywords have fixed meanings in Java and cannot be used as identifiers, regardless of where they appear
-    in the program.
+   Reserved keywords have fixed meanings in Java and cannot be used as identifiers, regardless of where they appear
+   in the program.
 
 2. Contextual Keywords
-    Contextual keywords have special meanings only in particular language constructs.
-    Outside those contexts, some may be used as identifiers, subject to Java's naming restrictions.
+   Contextual keywords have special meanings only in particular language constructs.
+   Outside those contexts, some may be used as identifiers, subject to Java's naming restrictions.
 
 1. Data type keywords : These keywords specify primitive data types or indicate that a method returns no value.
 
@@ -172,7 +172,7 @@ Types of Keywords :
 2. goto  : Reserved but not used in Java.
 
 10. Unnamed Variables and Patterns
-_    Used for unnamed variables and patterns in supported contexts. It cannot be used as an identifier.
+    _    Used for unnamed variables and patterns in supported contexts. It cannot be used as an identifier.
 
 Java Contextual Keywords List : The following table lists contextual keywords and their usage.
 
@@ -195,7 +195,7 @@ Java Contextual Keywords List : The following table lists contextual keywords an
 17. to        : Specifies target modules in qualified exports or opens directives.
 
 Java Comments : Java comments are text notes written in the code to provide an explanation about the source code.
-                The comments can be used to explain the logic or for documentation purposes. The compiler does not compile the comments.
+The comments can be used to explain the logic or for documentation purposes. The compiler does not compile the comments.
 
 In Java, there are three types of comments:
 
@@ -210,19 +210,19 @@ These comments are the most used commenting way.
 The single line comments are the most used commenting way to explain the purpose (or to add a text note) of the line.
 
 2. Multiline Comment (/* */)
-The multiline (or, multiple-line) comments start with a forward slash followed by an asterisk (/*) and end with an
-asterisk followed by a forward slash (*/) and they are used to add comment on multiple lines.
-The multiline comments are very useful when we want to put a long comment spreading across multiple lines or
-to comment out the complete code.
+   The multiline (or, multiple-line) comments start with a forward slash followed by an asterisk (/*) and end with an
+   asterisk followed by a forward slash (*/) and they are used to add comment on multiple lines.
+   The multiline comments are very useful when we want to put a long comment spreading across multiple lines or
+   to comment out the complete code.
 
 3. Documentation Comment (/** */)
-The documentation comments are used for writing the documentation of the source code.
-The documentation comments start with a forward slash followed by the two asterisks (/**), end with an asterisk
-followed by a backward slash (*/), and all lines between the start and end must start with an asterisk (*).
-The documentation comments are understood by the Javadoc tool and can be used to create HTML-based documentation.
+   The documentation comments are used for writing the documentation of the source code.
+   The documentation comments start with a forward slash followed by the two asterisks (/**), end with an asterisk
+   followed by a backward slash (*/), and all lines between the start and end must start with an asterisk (*).
+   The documentation comments are understood by the Javadoc tool and can be used to create HTML-based documentation.
 
 Variables in Java : Variables in Java are named storage locations that hold data during program execution.
-                    Each variable has a type that determines the values it can hold and the operations that can be performed on it.
+Each variable has a type that determines the values it can hold and the operations that can be performed on it.
 
                     Variables can be accessed and updated throughout their scope, subject to language rules.
                     Local variables must be assigned a value before they are used.
@@ -232,4 +232,55 @@ dataType variableName;
 
 Initialization : Initialization gives a variable its first value. You can initialize a variable when you declare it.
 dataType variableName = value;
+
+Types of variables : 
+
+1. Java Local Variables :
+- Local variables are declared in methods, constructors, or blocks.
+- Local variables are created when the method, constructor or block is entered and the variable will be destroyed 
+  once it exits the method, constructor, or block.
+- Access modifiers cannot be used for local variables.
+- Local variables are visible only within the declared method, constructor, or block.
+- Local variables are implemented at stack level internally.
+- There is no default value for local variables, so local variables should be declared and an initial value 
+  should be assigned before the first use.
+
+2. Java Instance Variables
+- Instance variables are declared in a class, but outside a method, constructor or any block.
+- It belongs to an individual object (instance) of the class.
+- When a space is allocated for an object in the heap, a slot for each instance variable value is created.
+- Instance variables are created when an object is created with the use of the keyword 'new' 
+  and destroyed when the object is destroyed.
+- Instance variables hold values that must be referenced by more than one method, constructor or block, 
+  or essential parts of an object's state that must be present throughout the class.
+- Instance variables can be declared in class level before or after use.
+- Access modifiers can be given for instance variables.
+- The instance variables are visible for all methods, constructors and block in the class. 
+  Normally, it is recommended to make these variables private (access level). 
+  However, visibility for subclasses can be given for these variables with the use of access modifiers.
+- Instance variables have default values. For numbers, the default value is 0, for Booleans it is false,
+  and for object references it is null. Values can be assigned during the declaration or within the constructor.
+- Instance variables can be accessed directly by calling the variable name inside the class. 
+  However, within static methods (when instance variables are given accessibility), 
+  they should be called using the fully qualified name. ObjectReference.VariableName.
+
+3. Java Class/Static Variables :
+- Class variables also known as static variables are declared with the static keyword in a class, 
+  but outside a method, constructor or a block.
+- There would only be one copy of each class variable per class, regardless of how many objects are created from it.
+- Static variables are rarely used other than being declared as constants. 
+  Constants are variables that are declared as public/private, final, and static. 
+  Constant variables never change from their initial value.
+- Static variables are stored in the static memory. It is rare to use static variables other than declared 
+  final and used as either public or private constants.
+- Static variables are created when the program starts and destroyed when the program stops.
+- Visibility is similar to instance variables. However, most static variables are declared public 
+  since they must be available for users of the class.
+- Default values are same as instance variables. For numbers, the default value is 0; for Booleans, it is false; 
+  and for object references, it is null. Values can be assigned during the declaration or within the constructor.
+  Additionally, values can be assigned in special static initializer blocks.
+- Static variables can be accessed by calling with the class name ClassName.VariableName.
+- When declaring class variables as public static final, then variable names (constants) are all in upper case. 
+  If the static variables are not public and final, the naming syntax is the same as instance and local variables.
+
 
