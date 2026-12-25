@@ -93,3 +93,148 @@ Follow precedence and associativity rules to determine how expressions are group
        variable <<= value;
    10: (>>=) Right Shift and Assign : Shifts bits to the right and assigns the result. Equivalent to dividing by powers of 2. 
        variable >>= value;
+
+4. Relational Operators :
+    Relational Operators in Java are used to evaluate the relationship between two operands by comparing their values. 
+    They help determine whether a specific condition is satisfied and produce a boolean result that can be used to control 
+    program execution.
+
+    Relational operators are essential for implementing decision-making and branching logic.
+    They return a boolean value (true or false) based on the comparison result.
+    These operators are commonly used in if, if-else, switch, while, for, and other control flow statements.
+
+    Tpyes of Relational operators in Java : 
+    1. Equal To Operator (==) : The Equal To (==) operator is used to check whether two operands have the same value. 
+        It returns true if both operands are equal; otherwise, it returns false.
+        Returns true when both operands have equal values.
+        Commonly used in conditional statements for comparison.
+    2. Not Equal To Operator (!=) : The Not Equal To (!=) operator checks whether two operands have different values. 
+        It works opposite to the equal-to operator.
+        Returns true when the operands are not equal.
+        Frequently used to validate conditions and inputs.
+    3. Greater Than Operator (>) : The Greater Than (>) operator checks whether the left operand is greater than the right operand.
+        Returns true if the left operand is greater. 
+        Useful for comparing numeric values.
+    4. Less Than Operator (<) : The Less Than (<) operator checks whether the left operand is smaller than the right operand.
+        Returns true if the left operand is less than the right operand.
+        Often used in loops and conditional expressions.
+    5. Greater Than or Equal To Operator (>=) : The Greater Than or Equal To (>=) operator checks whether the left operand 
+        is either greater than or equal to the right operand.
+        Returns true if the left operand is greater than or equal to the right operand.
+        Useful when equality should also satisfy the condition.
+    6. Less Than or Equal To Operator (<=) : The Less Than or Equal To (<=) operator checks whether the left operand is 
+        either less than or equal to the right operand.
+        Returns true if the left operand is less than or equal to the right operand.
+        Commonly used for range checking and loop conditions.
+    
+5. Logical Operators : Logical operators are used to perform logical "AND", "OR", and "NOT" operations, i.e., 
+    the functions similar to AND gate and OR gate in digital electronics. They are used to combine two or more 
+    conditions/constraints or to complement the evaluation of the original condition under particular consideration.
+    1. Logical AND Operator (&&) : This operator returns true when both the conditions under consideration are satisfied 
+        or are true. If even one of the two yields false, the operator results false. In Simple terms, cond1 && cond2 
+        returns true when both cond1 and cond2 are true (i.e. non-zero).
+        syntax : condition1 && condition2
+        Short-Circuiting in AND : when the execution reaches to if statement, the first condition inside the if statement 
+        is false and so the second condition is never checked.
+    2. Logical OR Operator (||) : This operator returns true when one of the two conditions under consideration is 
+        satisfied or is true. If even one of the two yields true, the operator results true. To make the result false, 
+        both the constraints need to return false.
+        Syntax : condition1 || condition2
+        Short-Circuiting in OR : when the execution reaches to if statement, the first condition inside the if statement 
+        is true and so the second condition is never checked.
+    3. Logical NOT Operator (!) : Unlike the previous two, this is a unary operator and returns true when the condition 
+        under consideration is not satisfied or is a false condition. Basically, if the condition is false, the operation 
+        returns true and when the condition is true, the operation returns false.
+        syntax : !(condition)
+
+6. Ternary Operator : The ternary operator is a compact alternative to the if-else statement. It evaluates a condition 
+    and returns one of two values depending on whether the condition is true or false. It is commonly used for:
+    Conditional value assignment
+    Simple decision-making logic
+    Replacing short if-else blocks
+    Note: Ternary operators improve readability for simple conditions. For complex logic, if-else statements are preferred.
+    Syntax : variable = Expression1 ? Expression2: Expression3 
+    Explanation:
+    If Expression1 is true, Expression2 is executed
+    If Expression1 is false, Expression3 is executed.
+    The result is assigned to variable.
+
+7. Bitwise Operators : Bitwise operators in Java operate directly on the binary representation of integer values, 
+    performing operations bit by bit instead of on whole numbers. This makes them efficient for low-level processing 
+    and performance-critical tasks.
+    Work only with integral types like byte, short, int, long, and char
+    Used in system-level programming, optimization, and competitive coding
+    Help in fast bit manipulation such as masking, shifting, and toggling bits
+    1. Bitwise AND (&) : This operator is a binary operator, denoted by '&.' It returns bit by bit AND of input values, 
+        i.e., if both bits are 1, it gives 1, else it shows 0.
+        Example:
+                 a = 5 = 0101 (In Binary)
+                 b = 7 = 0111 (In Binary)
+                 Bitwise AND Operation of 5 and 7
+                     0101
+                   & 0111
+                  ________
+                     0101  = 5 (In decimal)
+
+    2. Bitwise OR (|) : This operator is a binary operator, denoted by '|'. It returns bit by bit OR of input values, 
+        i.e., if either of the bits is 1, it gives 1, else it shows 0.
+        Example:
+                 a = 5 = 0101 (In Binary)
+                 b = 7 = 0111 (In Binary)
+                 Bitwise OR Operation of 5 and 7
+                      0101
+                    | 0111
+                   ________
+                      0111  = 7 (In decimal) 
+    
+    3. Bitwise XOR (^) : This operator is a binary operator, denoted by '^.' It returns bit by bit XOR of input values, 
+        i.e., if corresponding bits are different, it gives 1, else it shows 0.
+        Example:
+                  a = 5 = 0101 (In Binary)
+                  b = 7 = 0111 (In Binary)
+                  Bitwise XOR Operation of 5 and 7
+                        0101
+                      ^ 0111
+                       ________
+                        0010  = 2 (In decimal)
+
+    4. Bitwise Complement (~) : This operator is a unary operator, denoted by '~'. It inverts all the bits of the given 
+        number (0 becomes 1 and 1 becomes 0).
+        Important: In Java, int is a 32-bit signed integer.
+        Example:
+                 a = 5
+                 32-bit binary representation of 5:
+                 00000000 00000000 00000000 00000101
+                 After applying ~a (bitwise complement):
+                 11111111 11111111 11111111 11111010
+                 In decimal, this value is -6.
+                 This is because in Java:
+                 ~N = -(N + 1)
+                  So   ~5 = -(5 + 1) = -6
+        Note : The bitwise complement operator ~ in Java inverts all 32 bits of an integer.
+        For any integer N, the result of ~N is equal to: ~N = -(N + 1)
+
+    5. Signed Left Shift Operator (<<) : The left shift operator shifts the bits of a number to the left by a specified 
+        number of positions. Zeros are added to the right side.
+        Syntax: left_operand << number
+        x << n
+        Here,
+        x: an integer
+        n: a non-negative integer
+        left shift x by n positions <=> x * 2n
+        Return type: An integer after shifting x by n positions toward left
+        Exception: When n is negative the output is undefined
+    
+    6. Signed Right Shift Operator (>>) : The right shift operator shifts bits to the right. The sign bit (MSB) is 
+        copied to fill vacant positions, preserving the number’s sign.
+        Syntax:left_operand >> number
+        In Java, bitwise shift operators are used to move the bits of a number to the left or right.
+        The right shift operators shift bits toward the right side of a number’s binary representation.
+        If the number is positive, 0 is filled on the left.
+        If the number is negative, 1 is filled on the left (sign extension).
+        Unsigned Right Shift Operator : The unsigned right shift operator (>>>) shifts bits to the right but always fills
+         0 on the left, regardless of the sign.
+         Does not preserve the sign bit
+         Converts negative numbers into large positive values
+    
+    
