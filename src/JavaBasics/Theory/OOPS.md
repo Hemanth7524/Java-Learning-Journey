@@ -318,13 +318,312 @@ https://chatgpt.com/c/6b2e0a6b-bcd8-83ee-b9d7-811c00b62135
 
     static final variabl (constant): static means it belongs to the class. final means it cannot be reassigned after initialization.
 
+7. Encapsulation : Encapsulation in Java is an Object-Oriented Programming concept that combines data and related methods into 
+    a single class. It helps control how an object's internal state is accessed and modified.
+    Prevents unwanted direct access to internal data.
+    Allows data to be accessed or updated through defined methods.
+    Encapsulation is one of the four fundamental pillars of Object-Oriented Programming (OOP).
+    Encapsulation is the process of wrapping data (variables) and the methods that operate on that data into a single unit (class), 
+    while controlling access to that data.
+    Encapsulation is commonly implemented using the following steps:
+    1. private access modifier
+    2. Getter and setter methods
+    Declare instance variables as private to restrict direct access from outside the class.
+    Provide getter and setter methods when external access or modification is required.
+    Add validation inside methods to ensure that only acceptable values are assigned.
+    Reduces dependencies on the internal implementation of a class.
+    Allows internal changes without affecting code that uses the class's public interface.
+    Makes debugging and maintenance easier by keeping data-related operations within the class.
+    Limitations of Encapsulation
+    Additional methods may increase code length.
+    Poorly designed getters and setters can expose internal state unnecessarily.
+    Requires careful design to determine which operations should be accessible.
+    When you use an ATM:
+    - You enter your PIN.
+    - You request a withdrawal.
+    - You receive money if the transaction is valid.
+    But you cannot directly access the internal cash storage or modify the bank's account balance.
+    The ATM controls how you interact with the internal system.
+    Similarly, in Java, encapsulation protects an object's data and allows access through controlled methods.
+    Data integrity means maintaining the correctness and validity of data.
+    Getter methods : A getter is a method used to retrieve the value of a private variable.
+    Setter methods : A setter is a method used to modify the value of a private variable.
+    Encapsulation does not mean that every private variable must have both a getter and a setter.
+    We can control access depending on our requirements.
+    Access                       provided	Meaning
+    Getter and setter	         Read and modify through controlled methods.
+    Getter only	                 Read-only through the public API.
+    Setter only	                 Write-only through the public API.
+    Neither	                     No direct external access through those methods.
+    - Data hiding focuses on restricting access. Restricting direct access to an object's internal data.
+    - Encapsulation focuses on bundling data and behavior together and controlling access.
 
+8. Abstraction : Abstraction is an Object-Oriented Programming (OOP) concept that hides implementation details and exposes only 
+    essential functionality. It focuses on what an object does rather than how it performs an operation.
+    Reduces complexity by hiding unnecessary implementation details.
+    Improves code flexibility by allowing different implementations of common functionality.
+    - Hiding implementation details: The user doesn't need to know how something works internally.
+    - Showing essential functionality: The user only needs to know what operation is available and how to use it.
+    Ex : The ATM exposes the operations you need while hiding the internal implementation.
+    Key idea : You know what an operation does and how to use it, without needing to know all the internal details of how it is implemented.
+    Ways to Achieve Abstraction
+    1. Abstract Class : An abstract class is a class declared using the abstract keyword that cannot be instantiated directly. 
+        It provides a common structure for related classes and can contain abstract methods, concrete methods, or both.
+        It can contain constructors, instance variables, static methods, and final methods.
+        Subclasses can extend an abstract class and implement its abstract methods.
+        syntax : abstract class ClassName{
+                     // Abstract method
+                     abstract void methodName();
+                     // Concrete method
+                     void display(){
+                         System.out.println("Method implementation");
+                     }
+                 }
+        Properties of Abstract Class :
+        Cannot Be Instantiated : An abstract class cannot be instantiated directly. However, its reference can hold an object of a concrete subclass.
+        Can Have a Constructor : An abstract class can have a constructor, which executes when an object of its subclass is created.
+        Can Have No Abstract Methods : A class can be declared abstract even if it contains only concrete methods.
+        Can Contain Final and Static Methods : An abstract class can contain final and static methods. 
+        - Final methods can be inherited but cannot be overridden.
+        - Static methods belong to the class and can be called using its name.
+        A Class Containing an Abstract Method Must Be Abstract : If a class contains at least one abstract method, it must be 
+         declared using the abstract keyword.
+        A Subclass Can Also Be Abstract : If a subclass does not implement all inherited abstract methods, it must also be 
+         declared abstract. A concrete subclass must implement all remaining abstract methods.
+        Abstract class can contain:
+        - Abstract methods
+        - Normal (concrete) methods
+        - Instance variables
+        - Static variables
+        - Constructors
+        - Static methods
+        - final methods
+        abstract method : An abstract method is a method that has a declaration but does not have an implementation (method body).
+        An abstract method in Java is a method that is declared without a body and is marked using the abstract keyword. 
+        It specifies what a method should do but leaves the implementation to subclasses. Abstract methods are used to achieve 
+        abstraction by defining a common contract that derived classes must follow.
+        Must be implemented by subclasses.
+        Helps achieve abstraction in Java.
+        Supports runtime polymorphism.
+        Syntax : abstract returnType methodName(parameterList);
+        abstract + returnType: Defines a method with no body and specifies what type of value it will return (e.g., int, void, String)
+        methodName: The name used to identify and call the method
+        parameterList: Inputs given to the method inside () (can be empty, single, or multiple values)
+        One more important rule : An abstract method cannot be declared private, static, or final.
+          - private methods cannot be overridden by subclasses.
+          - static methods belong to the class and are not overridden as instance methods.
+          - final methods cannot be overridden.
 
+    2. Interface : An interface in Java is a reference type that defines a contract containing methods and constants that implementing classes can use. 
+        It helps achieve abstraction and allows different classes to provide their own implementations of common behavior.
+        An interface defines what functionality a class should provide, while the implementing class provides the actual implementation.
+        Defines common behavior without specifying its complete implementation.
+        Allows a class to implement multiple interfaces.
+        It specifies methods that a class must implement, subject to the rules of the interface.
+        Consider a payment system that supports UPI and card payments. Both payment methods perform the same operation,
+         but their implementations are different.
+        interface Vehicle {
+            void start();
+        }
+        Here:
+        - interface → Keyword used to declare an interface.
+        - Vehicle → Interface name.
+        - void start(); → Abstract method declaration. is equivalent to public abstract void start();
+        In an interface, an ordinary method declaration without a body is implicitly public abstract.
+        we cannot directly create an object of an interface 
+        we can create an interface reference that points to an object of an implementing class.
+        one interface have multiple implementations
+        Rules : 
+        Interface variables are constants : Variables declared inside an interface are implicitly:
+          Interfaces contain only static and final variables
+          You cannot change its value after initialization.
+          - public
+          - static
+          - final
+        Interfaces can have multiple types of methods
+          - Abstract methods : Methods without a body.
+          - Default methods : Methods with an implementation using the default keyword. An implementing class inherits this default implementation and can override it if required.
+            A default method is a method declared using the default keyword that contains an implementation.
+            Can be inherited by implementing classes.
+            Can be overridden by implementing classes.
+          - Static methods : Methods that belong to the interface itself.
+          - Private methods : Private methods can be used inside the interface to share common implementation code between its default and static methods.
+        A class can implement multiple interfaces (Multiple inheritance): This is a particularly important feature.
+        
+        Relationship Between Class and Interface
+        A class can extend another class and implement an interface, while an interface can only extend another interface, not implement a class.
+        Java supports the following relationships between classes and interfaces:
+         A class can extend only one class.
+         A class can implement multiple interfaces.
+         An interface can extend one or more interfaces.
+         An interface cannot implement a class or another interface.
+       
+9. Inheritance : Inheritance in Java is an object-oriented programming (OOP) concept that allows a class to acquire accessible 
+    fields and methods from another class. It establishes a relationship between a superclass and a subclass.
+    Promotes code reusability by sharing common functionality across classes.
+    Allows subclasses to introduce new functionality or override inherited methods.
+    Inheritance is an OOP concept in which one class acquires the properties and behaviours of another class.
+    A child class can reuse the variables and methods of a parent class without writing them again.
+    Syntax : class Parent{
+                 // Fields and methods
+             }
+             class Child extends Parent{
+                 // Additional fields and methods
+             }
+    Superclass: The class from which members are inherited.
+    Subclass: The class that inherits members from another class.
+    extends: Keyword used to inherit a class.
+    implements: Keyword used by a class to implement interfaces.
+    super: Keyword used to access superclass members or invoke its constructor.
+    Types of Inheritance : Java supports single, multilevel and hierarchical inheritance through classes. 
+     Multiple and hybrid inheritance structures can be achieved using interfaces.
+    1. Single Inheritance : A subclass inherits accessible members from a single superclass.
+    2. Multilevel Inheritance : A class inherits from another subclass, forming a chain of inheritance.
+    3. Hierarchical Inheritance : Multiple subclasses inherit from the same superclass.
+    4. Multiple Inheritance Through Interfaces : Java does not support multiple inheritance. 
+       However, a class can implement multiple interfaces and inherit their default methods.
+       If two of the parent classes have a method with the same signature, the compiler cannot determine which one to execute.
+       This ambiguity is the reason Java does not support multiple inheritance with classes Diamond Problem.
+    5. Hybrid Inheritance : Hybrid inheritance combines two or more inheritance patterns. Java supports such structures 
+       through a combination of class inheritance and interface implementation.
+    IS-A type of Relationship : The IS-A relationship represents inheritance between types. For example, a dog is an animal, and a puppy is a dog.
+    Access inherited fields and methods according to their access modifiers.
+    Declare additional fields and methods.
+    Override inherited instance methods that permit overriding.
+    Hide accessible superclass fields and static methods.
+    Invoke superclass constructors using super().
 
+10. Polymorphism : Polymorphism is one of the fundamental concepts of Object-Oriented Programming (OOP) that allows a single 
+    entity to take multiple forms. It enables the same method or interface to behave differently depending on the object involved. 
+    Polymorphism improves code flexibility, reusability, and maintainability.
+    Polymorphism means "many forms".
+    It allows the same method to exhibit different behaviors.
+    It is achieved through method overloading and method overriding.
+    Example: Consider a person who plays different roles in life, like a father, a husband, and an employee. 
+    Each of these roles defines different behaviors of the person depending on the object calling it. 
+    Types of Polymorphism : 
+    1. Compile-time Polymorphism Method Overloading : Compile-time polymorphism also known as static polymorphism or early binding, 
+       is a type of polymorphism where the method call is resolved by the compiler during compilation. It allows multiple methods to have the same name but different parameter lists.
+       Achieved using method overloading.
+       Improves code readability and reusability.
+       Provides faster execution compared to runtime polymorphism.
+       Compile-time polymorphism also known as static polymorphism, occurs when 
+       the method to be executed is determined during compilation. It is primarily achieved through method overloading.
+       Method selection occurs at compile time.
+       Improves readability and flexibility.
+       Method overloading means defining multiple methods with the same name but different parameter lists within the same class.
+       Method overloading allows multiple methods with the same name but different parameter lists within the same class. 
+       The compiler chooses the appropriate method based on the arguments passed. The parameters can differ in:
+       - Number of parameters.
+       - Types of parameters.
+       - Order of parameter types.
+       syntax : class Demo {
+                    void show(int a) {
+                    }
+                    void show(int a, int b) {
+                    }
+                }
+       Rules : 
+       - Changing the return type alone is not method overloading : Both methods have exactly the same name and parameter list.
+         Only their return types are different. Java cannot distinguish between these methods using the return type alone.
+       - Changing parameter count is valid.
+       - Changing parameter types is valid.
+       - Changing parameter order is valid.
+       - we can overload static methods
+       - we can overload constructors
+    2. Runtime Polymorphism Method Overriding : Dynamic Method Dispatch is the mechanism by which a call to an overridden method 
+        is resolved at runtime rather than at compile time. It enables Java to support runtime polymorphism, where a superclass 
+        reference can refer to a subclass object, and the method that gets executed depends on the actual object type.
+        Supports late binding (dynamic binding).
+        Enables one interface to represent multiple implementations.
+        Widely used in frameworks and API design for generic programming
+        Dynamic Method Dispatch : A Parent reference is pointing to a Child object.
+        synatax : Parent obj = new Child();
+                 obj.method();
+        Parent = reference type 
+        Child = actual object type
+        Upcasting in Java : if a superclass contains a method that is overridden by a subclass, then when different types of objects are referred to through a superclass reference variable, different versions of the method are executed.
+        Method overriding in Java allows a subclass to provide a specific implementation of a method that is already defined in its 
+        parent class. It is one of the key features of runtime polymorphism in object-oriented programming.
+        Access modifier cannot be more restrictive than the parent method
+        Achieved when child and parent classes have methods with the same signature
+        Static, final, and private methods cannot be overridden
+        Rules for Method Overriding
+        Name, parameters, and return type must match the parent method.
+        Java picks which method to run at run time, based on the actual object type, not just the reference variable type.
+        Static methods cannot be overridden.
+        The @Override annotation catches mistakes like typos in method names.
+        - Calling Parent Method Using super
+        - Final Methods Cannot Be Overridden
+        - Static Methods
+          Static methods cannot be overridden; defining a static method in a subclass with the same signature as in the superclass hides the superclass method.
+          Instance methods can be overridden, but a subclass cannot override a superclass static method.
+          A static method in a subclass with the same signature as a superclass static method hides the original method.
+        - Private Methods
+          Private methods cannot be overridden because they are not visible to subclasses.
+          A subclass method with the same name is treated as a new, independent method, unrelated to the parent class.
+        The reference type determines which members you can access at compile time. For overridden instance methods, 
+        the actual object's implementation determines what executes at runtime.
 
+11. Super Keyword : The super keyword in Java is used within a subclass to access members of its superclass. It also allows 
+    a subclass constructor to invoke its immediate superclass constructor.
+    Accesses superclass variables and overridden methods. 
+    Supports constructor chaining between parent and child classes.
+    1. Use of super with Variables : When a subclass declares a variable with the same name as a superclass variable, the 
+        superclass variable is hidden. The super keyword provides access to the hidden variable.
+    2. Use of super with Methods : When a subclass overrides a superclass method, the super keyword can invoke the superclass implementation.
+    3. Use of super with Constructors : The super() statement invokes the immediate superclass constructor. 
+        It can call both no-argument and parameterized constructors.
 
+https://chatgpt.com/c/6b2f2b8f-6e18-83ee-98a1-4fc93667c6bd
 
-
+12. Object Class : The Object class is the root of the Java class hierarchy and belongs to the java.lang package. 
+    Every Java class, except Object itself, directly or indirectly inherits from it.
+    Provides common methods for object comparison, representation, copying, and thread coordination.
+    Allows objects of different classes to be accessed through a common reference type.
+    The Object class is declared in the java.lang package and does not need to be explicitly imported.
+    public class Object
+    When a class does not explicitly extend another class, it implicitly extends Object.
+    class Student{
+        // Implicitly extends Object
+    }
+    Object Class Methods : The Object class provides methods for accessing object information, defining equality, 
+     creating copies, and coordinating threads.
+    Object is the root class of all Java classes.
+    Every class inherits from the Object class either directly or indirectly.
+    If a class does not explicitly extend another class, it automatically extends Object.
+    Classes that extend other classes also inherit Object through the inheritance chain.
+    Therefore, methods like toString(), equals(), hashCode(), and getClass() are available to every Java object.
+    1. toString() Method : The toString() method of the Object class returns the string representation of an object. 
+        Since every Java class directly or indirectly inherits from the Object class, all classes automatically have access to this method.
+        Defined in the java.lang.Object class.
+        Can be overridden to display meaningful object information.
+        Widely used for debugging, logging, and displaying object details.
+    2. getClass() Method : The getClass() method returns a Class object representing the runtime class of an object.
+    3. equals() and hashCode() : In java equals() method is used to compare equality of two Objects. 
+       The equality can be compared in two ways:
+       Shallow comparison: The default implementation of equals method is defined in Java.lang.Object class which simply checks 
+       if two Object references (say x and y) refer to the same Object. i.e. It checks if x == y. 
+       Since Object class has no data members that define its state, it is also known as shallow comparison.
+       Deep Comparison: Suppose a class provides its own implementation of equals() method in order to compare the Objects of 
+       that class w.r.t state of the Objects. That means data members (i.e. fields) of Objects are to be compared with one 
+       another. Such Comparison based on data members is known as deep comparison.
+        syntax : public boolean equals  (Object obj)
+       // This method checks if some other Object
+       // passed to it as an argument is equal to
+       // the Object on which it is invoked.
+       Reflexive : for any reference value a, a.equals(a) should return true.
+       Symmetric : for any reference values a and b, if a.equals(b) should return true then b.equals(a) must return true.
+       Transitive : for any reference values a, b, and c, if a.equals(b) returns true and b.equals(c) returns true, 
+          then a.equals(c) should return true.
+       Consistent : for any reference values a and b, multiple invocations of a.equals(b) consistently return true or 
+          consistently return false, provided no information used in equals comparisons on the object is modified.
+       hashCode() method
+       It returns the hashcode value as an Integer. Hashcode value is mostly used in hashing based collections like HashMap, 
+       HashSet, HashTable....etc. This method must be overridden in every class which overrides equals() method. Syntax :
+       public int hashCode()
+       // This method returns the hash code value 
+       // for the object on which this method is invoked.
 
 
 
