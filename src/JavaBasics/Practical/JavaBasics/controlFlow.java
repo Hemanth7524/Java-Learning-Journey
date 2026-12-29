@@ -1,4 +1,4 @@
-package JavaBasics.Practical;
+package JavaBasics.Practical.JavaBasics;
 
 public class controlFlow {
 

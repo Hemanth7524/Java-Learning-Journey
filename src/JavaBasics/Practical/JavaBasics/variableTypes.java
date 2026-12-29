@@ -1,6 +1,4 @@
-package JavaBasics.Practical;
-
-import java.util.*;
+package JavaBasics.Practical.JavaBasics;
 
 public class variableTypes {
 

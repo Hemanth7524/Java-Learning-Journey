@@ -624,6 +624,36 @@ https://chatgpt.com/c/6b2f2b8f-6e18-83ee-98a1-4fc93667c6bd
        public int hashCode()
        // This method returns the hash code value 
        // for the object on which this method is invoked.
+    4. clone() : Object cloning in Java is the process of creating an exact copy of an existing object. The clone() method, 
+       defined in the Object class, is used to perform cloning and create a new object with the same state as the original object.
+       Reduces manual effort compared to copy constructors.
+       Throws CloneNotSupportedException if cloning is not supported.
+       Helps duplicate object state efficiently.
+       Syntax : class MyClass implements Cloneable {
+                   @Override
+                   public Object clone() throws CloneNotSupportedException {
+                       return super.clone();
+                   }
+                }
+    5. wait() , notify(), notifyAll() and finalize()
+
+13. final Keyword : The final keyword in Java is a non-access modifier used to define constraints on variables, methods, and 
+    classes. It helps developers express design intent and maintain predictable program behavior.
+    A final reference can refer to a mutable object whose state may still change.
+    A final variable can be initialized later if it satisfies Java’s definite-assignment rules.
+
+    1. Final Variable : A variable declared with the final keyword cannot be reassigned after it has been initialized.
+    syntax : final dataType variableName = value;
+       Type                                        Description
+    Initialized final variable                 Assigned during declaration.
+    Blank final variable                       Declared without an initial value and assigned later.
+    Static final variable                      Belongs to the class and can be assigned only once.
+    Static blank final variable                Initialized during class initialization, typically in a static block.
+    2. Final Reference Variables : When a reference variable is declared final, it cannot refer to another object after assignment. 
+    However, the referenced object's internal state may still change.
+    3. Final Method : A final method can be inherited and called by a subclass, but the subclass cannot override it.
+    4. Final Class : A final class cannot be extended by another class. It is useful when inheritance should not be allowed.
+
 
 
 

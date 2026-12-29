@@ -236,5 +236,28 @@ Follow precedence and associativity rules to determine how expressions are group
          0 on the left, regardless of the sign.
          Does not preserve the sign bit
          Converts negative numbers into large positive values
-    
-    
+
+== vs equals() 
+
+The == operator and equals() method are used to compare values and objects. The == operator compares primitive values or object 
+references, whereas the equals() method compares the logical equality of objects based on its implementation.
+
+== checks whether two object references point to the same object.
+equals() compares object contents when the class overrides the method.
+String overrides equals() to compare character sequences instead of references.
+
+Equality Operator (==)
+The == operator compares primitive values directly and checks reference equality when used with objects.
+
+For primitive data types, it checks whether two values are equal.
+For objects, it checks whether both references point to the same object.
+It returns a boolean value (true or false).
+
+equals() Method
+The equals() method is defined in the Object class and is used to compare the logical equality of objects. 
+By default, Object.equals() compares object references, but classes can override it to compare their contents.
+For example, the String class overrides equals() to compare the actual character sequences.
+
+Compares object contents when the class provides an appropriate implementation.
+Returns true if the objects are considered equal.
+Can be overridden to define custom equality for user-defined classes.

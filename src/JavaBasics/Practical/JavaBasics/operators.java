@@ -1,4 +1,4 @@
-package JavaBasics.Practical;
+package JavaBasics.Practical.JavaBasics;
 import java.util.*;
 
 public class operators {
