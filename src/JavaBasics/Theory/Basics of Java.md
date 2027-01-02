@@ -283,4 +283,73 @@ Types of variables :
 - When declaring class variables as public static final, then variable names (constants) are all in upper case. 
   If the static variables are not public and final, the naming syntax is the same as instance and local variables.
 
+Methods in java : A method in Java is a block of code that performs a specific task. Methods help organize programs into smaller, 
+reusable units.
+Methods can accept parameters and return values.
+Methods are declared inside classes or interfaces.
+
+Modifier: Specifies the method's accessibility or other properties, such as public or static.
+Return Type: Specifies the type of value returned by the method. Use void if no value is returned.
+Method Name: Identifies the method and is used to call it.
+Parameters: Define the inputs accepted by the method.
+Method Body: Contains the statements executed when the method is called.
+
+1. Predefined Methods : Predefined methods are provided by the Java standard library and can be used directly in a program.
+    Ex : Math.sqrt(25);
+         Math.max(10, 20);
+         Math.abs(-15);
+2. User-Defined Methods : User-defined methods are created by programmers to perform specific tasks based on application requirements.
+    Ex : int add(int a, int b) {
+             return a + b;
+         }
+    Instance method: Belongs to an object and can access instance and static members of its class.
+    An instance method belongs to an object of a class and requires an instance to be called. 
+    It can access and modify the object’s instance variables and can also call other instance or static methods.
+    Can access and modify instance variables (object state).
+    Can accept parameters and return a value.
+    Can call other instance methods or static methods.
+    Supports encapsulation and object-oriented design.
+    Follows the divide-and-conquer principle in larger applications.
+    
+    Static Method :  the static keyword is used to create methods that belongs to the class rather than any specific instance of 
+    the class. Any method that uses the static keyword is referred to as a static method.
+    A static method in Java is associated with the class, not with any object or instance.
+    It can be accessed by all instances of the class, but it does not rely on any specific instance.
+    Static methods can access static variables directly without the need for an object.
+    They cannot access non-static variables (instance) or methods directly.
+    Static methods can be accessed directly in both static and non-static contexts.
+
+    Method Signature : A method signature consists of the method name and its parameter types in their declared order. 
+    Generic methods also include type parameters in their signatures.    
+    The method signature is add(int, int).
+    The return type, parameter names, access modifiers and declared exceptions are not part of the method signature.
+    Method Call Stack : The method call stack is a runtime structure used by the JVM to manage method execution. 
+    It follows the Last-In-First-Out (LIFO) principle.
+    Each method invocation creates a stack frame containing local variables and execution-related information.
+    When the method completes, its frame is removed, and control returns to the caller.
+    Naming :
+    Use meaningful names that describe an operation.
+    Begin method names with a lowercase letter.
+    Follow camelCase for multi-word names, such as calculateSum().
+    Methods can share the same name with different parameter lists through method overloading.
+ 
+Access Modifiers : Access modifiers control the visibility of classes, constructors, methods, and fields. 
+They help implement encapsulation by restricting access to different parts of a program.
+
+The public modifier allows access from any class where the declaring type is accessible.
+Protected modifier accessible within the same package and by subclasses.
+Private modifier accessible only within the same class.
+Default modifier accessible only within the same package.
+
+Types of Access Modifiers : Java provides four access levels, each with different rules for accessing classes and their members.
+1. Private Access Modifier : The private modifier restricts access to members within their enclosing class. 
+    It is commonly used to protect fields and internal implementation details.
+2. Default Access Modifier (Package-Private) : When no access modifier is specified, a class or member has package-private access. 
+   It can be accessed by other classes within the same package.
+3. Protected Access Modifier : The protected modifier allows access within the same package and from subclasses in other packages, 
+   subject to Java's protected-access rules.
+4. Public Access Modifier : The public modifier provides the widest accessibility. Public members can be accessed from other
+   classes wherever their declaring type is accessible.
+
+
 

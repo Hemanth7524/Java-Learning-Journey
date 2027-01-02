@@ -316,7 +316,59 @@ https://chatgpt.com/c/6b33856b-8780-83e9-b94d-54130d5651a5
     threads to execute non-critical code concurrently.
     a synchronized block allows us to protect only a specific portion of a method.
 
-13. 
+13. Static Synchronization : Static synchronization in Java is used to control access to shared resources at the class level. 
+    It ensures that only one thread can execute a static synchronized method at a time, regardless of the number of objects.
+    Provides a class-level lock instead of object-level lock
+    Only one thread can execute the static synchronized method at a time
+    Maintains proper synchronization even when multiple objects are created
+
+14. Object-level lock (Instance lock) : An object-level lock is associated with an individual object created from a class.
+    When a thread enters a synchronized instance method, it acquires the lock of that particular object.
+    Object-level locking in Java controls concurrent access at the instance level, ensuring safe interaction with object data 
+    in multithreaded environments. It allows threads to coordinate execution when working on the same object. 
+    This mechanism helps maintain consistency without affecting other object instances.
+    Applied using synchronized on non-static methods or blocks
+    Ensures mutual exclusion only for threads accessing the same object
+    Other threads must wait until the lock is released
+    Every object has its own intrinsic lock.
+    Both threads access the same object c1.
+    - T1 acquires the lock of c1.
+    - T2 tries to acquire the same lock and waits.
+    - T1 finishes and releases the lock.
+    - T2 acquires the lock and executes.
+      Therefore, both threads cannot execute the synchronized method simultaneously on c1.
+    if we create two objects for two threads
+    - T1 acquires the lock of c1.
+    - T2 acquires the lock of c2.
+    different locks
+
+14. Class-level lock (Class lock) : A class-level lock is associated with the Class object representing a particular class.
+    we use static synchronized to acquire the class-level lock.
+    Class level lock is a lock on the Class object, used when working with static synchronized methods or blocks. 
+    Only one thread can execute any static synchronized code of a class at a time, regardless of number of objects.
+    It is mainly used to protect shared static data.
+    Lock is applied on the class, not on objects (common for all instances).
+    Achieved using static synchronized methods or synchronized(ClassName.class) block.
+    Ensures only one thread executes static synchronized code at a time.
+    
+15. Deadlock : A deadlock is a situation where two or more threads are permanently waiting for each other to release locks, 
+    and none of them can proceed.
+    Thread 1 is waiting for Thread 2, and Thread 2 is waiting for Thread 1. Both are stuck indefinitely.
+    Commonly occurs when threads acquire multiple locks in different orders.
+    Can be detected using JVM thread dumps and prevented through appropriate locking strategies.
+    Preventing Deadlocks
+    Acquire multiple locks in a consistent order across all threads.
+    Avoid unnecessary nested locks to reduce circular dependencies.
+    Keep synchronized blocks short to reduce lock contention.
+    Use ReentrantLock.tryLock() with a timeout and release previously acquired locks if another lock cannot be obtained.
+    Use higher-level concurrency utilities to reduce manual lock management.
+
+Chatgpt link : https://chatgpt.com/c/6b34b4e5-6e34-83e9-bfab-225183263bbf
+
+
+
+
+
 
 
 
